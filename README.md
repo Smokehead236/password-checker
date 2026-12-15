@@ -25,11 +25,18 @@ The checks are:
 3. **Lowercase** letter (a-z)
 4. **Digit** (0-9)
 5. **Symbol** (for example `!`, `?`, `#`, `@`)
-6. A short built-in list of **very common passwords** (such as `password`, `123456`, `azerty`, `qwerty`)
-7. **Repeated characters** in a row (such as `aaa`)
-8. **Simple sequences** (such as `123`, `321`, `abc`, `cba`)
+6. A short built-in list of **very common passwords** (such as `password`, `123456`, `azerty`, `qwerty`, `bonjour`)
+7. **Lookalikes** of those passwords (`p@ssw0rd` is treated like `password`) and common words **hidden inside** a longer password (`xxpasswordyy`)
+8. **Repeated characters** in a row (such as `aaa`) and **repeated groups** (such as `abcabcabc`)
+9. **Simple sequences** (such as `123`, `321`, `abc`, `cba`)
+10. **Keyboard walks** of 4 keys on one row (`qwer`, `azer` on AZERTY, `0987`). A walk that covers half the password or more stays **Weak**
+11. A **year** such as `1990` or `2024`
+12. **Too few different characters** (such as `aaaaaaaaaaaaaaaa`)
+13. A password that uses **only one kind** of character stays at most **Medium**, unless it is a long passphrase
 
-A password shorter than 8 characters, or a very common password, stays in the **Weak** level.
+A password shorter than 8 characters, a very common password, a password that is mostly a common word, a password that reuses too few characters, or a keyboard walk that covers half of it, stays in the **Weak** level.
+
+A long passphrase such as `correct horse battery staple` does not need a symbol like `!`. The spaces only separate the words. The words still need to be uncommon, and at least one of them should be 6 letters or more.
 
 How the score is built (100 points in total):
 
@@ -37,9 +44,11 @@ How the score is built (100 points in total):
 |---|---|
 | Length (8 / 12 / 16+ characters) | 10 / 20 / 30 |
 | Uppercase, lowercase, digit, symbol | 10 each |
-| Not a common password | 15 |
-| No 3 repeated characters | 8 |
-| No simple sequence | 7 |
+| Not a common password (including lookalikes and hidden common words) | 15 |
+| No 3 repeated characters, and no repeated group | 8 |
+| No simple sequence, keyboard walk, or year | 7 |
+
+A long passphrase of 4 real words (20 characters or more, with one word of 6 letters or more) receives the symbol points even when it has no `!` or `#`.
 
 ## Privacy
 
@@ -116,7 +125,9 @@ Nothing has been published yet. Suggested details:
 
 Petit programme Python qui estime la force d'un mot de passe, **uniquement en local**. Rien n'est enregistré, rien n'est envoyé. Le mot de passe reste caché pendant la saisie.
 
-Il donne un **score sur 100** et un niveau (Weak / Medium / Strong / Very strong), plus des conseils. Les contrôles portent sur la longueur (8 minimum, 12 bien, 16 encore mieux), les majuscules, les minuscules, les chiffres, les symboles, une petite liste de mots de passe trop courants, les répétitions du type `aaa`, et les suites simples du type `123` ou `abc`.
+Il donne un **score sur 100** et un niveau (Weak / Medium / Strong / Very strong), plus des conseils. Les contrôles portent sur la longueur (8 minimum, 12 bien, 16 encore mieux), les majuscules, les minuscules, les chiffres, les symboles (y compris `€`), une petite liste de mots de passe trop courants — aussi quand ils sont déguisés (`p@ssw0rd`) ou cachés dans un mot plus long — les répétitions du type `aaa` ou `abcabcabc`, les suites simples du type `123` ou `abc`, les chemins de clavier du type `qwer`, `azer` ou `0987` (un chemin qui couvre la moitié du mot de passe reste faible), les années du type `1990` ou `2024`, et un mot de passe qui répète trop peu de caractères différents.
+
+Un mot de passe trop court, trop courant, ou trop répétitif reste **Weak**. Un mot de passe d'un seul type de caractère (par exemple uniquement des minuscules) ne dépasse pas **Medium**, sauf s'il s'agit d'une vraie passphrase : quatre mots assez longs, comme `correct horse battery staple`. Dans ce cas, les espaces ne sont pas un symbole, mais la passphrase obtient quand même les points du symbole.
 
 Sur Windows 11 :
 
