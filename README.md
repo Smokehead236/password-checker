@@ -140,5 +140,3 @@ Si `python` ne fonctionne pas, essaie `py password_checker.py`.
 Les tests (optionnels) se lancent avec `python -m pytest tests` après avoir installé pytest dans un environnement virtuel.
 
 Ce projet a été réalisé pendant que j'apprenais le Python, **avec l'aide de Grok**.
-
-**Ce que j'ai appris :** [à compléter par Mathis]
