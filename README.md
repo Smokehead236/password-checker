@@ -16,6 +16,13 @@ The program asks for a password (the characters stay hidden as you type), then i
 
 You can then test another password, or quit.
 
+There are two versions, which use the same checks:
+
+- `password_checker_gui.py`: a **desktop window** with a password field, a Show / Hide button, a colored strength bar (Weak, Medium or Strong) and advice that updates as you type
+- `password_checker.py`: the **terminal** version, which also shows the score
+
+In the window, "Very strong" is simply shown as **Strong**.
+
 ## Features
 
 The checks are:
@@ -54,7 +61,7 @@ A long passphrase of 4 real words (20 characters or more, with one word of 6 let
 
 - The password is **not saved** to a file.
 - It is **not sent anywhere** (no internet, no account, no database).
-- `getpass` hides it on the screen while you type.
+- It is hidden on the screen while you type. In the window, it is visible only if you click **Show**.
 - It only stays in the computer's memory during the check, then it is gone when the program ends.
 
 Do not type a real password you use for an important account. You can test with a made-up example.
@@ -65,26 +72,30 @@ Do not type a real password you use for an important account. You can test with 
    During setup, tick **Add python.exe to PATH**.
 2. Download this folder (or clone this repository).
 3. Open a terminal in the project folder (PowerShell or Command Prompt).
-4. Run:
+4. Open the window:
+
+```bash
+python password_checker_gui.py
+```
+
+Or use the terminal version:
 
 ```bash
 python password_checker.py
 ```
 
-If `python` does not work, try:
+If `python` does not work, replace it with `py`.
 
-```bash
-py password_checker.py
-```
+5. Type an example password. In the window, the result updates as you type. In the terminal, you will not see the characters: press Enter to get the result.
+6. Close the window to quit. In the terminal, type `y` to test another password, or `n` to quit.
 
-5. Type an example password (you will not see the characters), then press Enter.
-6. When asked, type `y` to test another password, or `n` to quit.
+Keep both `.py` files in the same folder: the window uses the checks written in `password_checker.py`.
 
-No extra libraries are required to **run** the program: it uses Python only (`getpass` is part of Python).
+No extra libraries are required to **run** the program: it uses Python only (`tkinter` and `getpass` are included with Python on Windows).
 
 ## How to run the tests
 
-The tests check the analysis functions only. They do not ask you to type a password.
+The tests check the analysis functions and the window (it stays hidden). They do not ask you to type a password.
 
 1. Create a virtual environment and install [pytest](https://pytest.org/) (only needed for tests):
 
@@ -129,13 +140,19 @@ Il donne un **score sur 100** et un niveau (Weak / Medium / Strong / Very strong
 
 Un mot de passe trop court, trop courant, ou trop répétitif reste **Weak**. Un mot de passe d'un seul type de caractère (par exemple uniquement des minuscules) ne dépasse pas **Medium**, sauf s'il s'agit d'une vraie passphrase : quatre mots assez longs, comme `correct horse battery staple`. Dans ce cas, les espaces ne sont pas un symbole, mais la passphrase obtient quand même les points du symbole.
 
-Sur Windows 11 :
+Sur Windows 11, pour ouvrir la fenêtre (champ de mot de passe, bouton Show / Hide, barre colorée et conseils) :
+
+```bash
+python password_checker_gui.py
+```
+
+Pour la version terminal :
 
 ```bash
 python password_checker.py
 ```
 
-Si `python` ne fonctionne pas, essaie `py password_checker.py`.
+Si `python` ne fonctionne pas, remplace-le par `py`. Garde les deux fichiers `.py` dans le même dossier.
 
 Les tests (optionnels) se lancent avec `python -m pytest tests` après avoir installé pytest dans un environnement virtuel.
 
